@@ -1,6 +1,6 @@
 {
     "name": "autodeploy-vspc",
-    "version": "3.4.1",
+    "version": "3.5.0",
     "private": true,
     "description": "Autodeploy for VSPC plugin UI",
     "config": {

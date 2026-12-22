@@ -184,6 +184,8 @@ An appliance deployed by the plugin appears by itself when its build had *Manage
 
 The first page of the plugin lists the steps and the network flows to open. It also lets you choose which pages are used and, for each one, whether it has an entry in the *Home* menu of the portal. Hiding a page deletes nothing.
 
+The **About** page, at the bottom of the plugin's own menu, shows the installed version and the links of the project. Its *Check for updates* button asks GitHub for the latest version. The plugin never asks by itself, sends nothing about your installation, and never installs anything.
+
 ---
 
 ## Network requirements
@@ -199,6 +201,7 @@ Every connection below is opened **by the VSPC server**, unless the table says o
 | | | XCP-ng | TCP 443 |
 | Wiring (optional) | VSPC server | Deployed appliances | TCP 9419 (REST API), 443, 10443 |
 | Appliance Management | VSPC server | Each appliance | TCP 10443 |
+| *Check for updates* (optional) | VSPC server | api.github.com | TCP 443 |
 | Adding a node through VSPC | Management agent | VSPC server | The usual VSPC port, already open |
 | | Existing backup server | New node | TCP 6160, 443, 22 |
 
@@ -323,7 +326,7 @@ The released package is enough to use the plugin. Building it is for people who 
    .\create_sign_certificate.ps1
    ```
 
-5. Build the signed package, `build\Autodeploy.Vspc.SeedIso.3.4.1.nupkg`:
+5. Build the signed package, `build\Autodeploy.Vspc.SeedIso.3.5.0.nupkg`:
 
    ```powershell
    .\build.bat

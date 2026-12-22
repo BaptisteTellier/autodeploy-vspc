@@ -200,6 +200,7 @@ Why not a *Service Account*, which cannot sign in interactively? The [answer fil
 | `src/core/api.ts`, `src/core/deploy-api.ts` | API clients. Every call is a `POST` through the template's `transport`. |
 | `views/pages/GettingStartedPage`, `core/settings.ts` | First page: the steps, and what the plugin shows (`settings.json` in the data folder, `SettingsApi`). Display only: a hidden feature keeps its data and its API. |
 | `views/pages/ManagementPage`, `core/appliance-api.ts` | Appliance Management: tiles, and one appliance. |
+| `views/pages/AboutPage`, `core/about-api.ts` | Version, search for a newer release, links. |
 | `views/pages/BuildsPage` | Build history grid, actions (download, duplicate, delete, tenants). |
 | `views/pages/DeploymentsPage` | Deployment list, engine status banner. |
 | `views/components/SeedWizard` | Seed form. Steps: Appliance, Tenants, System, Network, Accounts (`UsersEditor`), Options, Deployment (kept secrets, attachment account), Review. Build does not download the ISO. `seed-form.ts` converts between the form and autodeploy's JSON (`fromConfig`, `toConfig`, `withFreshSecrets`, `checkUsers`). |
@@ -305,3 +306,4 @@ cd src/UI; npm ci; npm run check-types; npm test
 | 3.3.0 | Appliance Management (Host Management API) with its account in the seed ISO and host settings after boot. Nodes added to an existing VBR directly, to a deployed VSA, or through VSPC's REST API Proxying. S3 mount server. Fix: node_exporter, syslog and S3 were never applied, the engine ignores them without `wire_advanced`. |
 | 3.4.0 | Each page is chosen for the portal menu on its own. |
 | 3.4.1 | Security audit: the 2.x import is offered only at the first start of an empty 3.x, from a trusted owner; the relay refuses a path that leaves the backup server; unlistable data subfolders are repaired; appliance answers are limited in size; an unconfirmed action is audited; `Attach:Enabled` closes its routes too. |
+| 3.5.0 | About page, in the plugin's menu only: installed version, links, and a search for a newer release on a click (`GitHubReleases`). The service asks GitHub, because the content security policy lets the page call VSPC only; the request does not describe the installation. |

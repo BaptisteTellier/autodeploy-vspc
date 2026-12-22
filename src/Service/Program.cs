@@ -32,6 +32,7 @@ builder.Services.AddSingleton<IPluginLocalDataOwner, LocalDataOwner>();
 builder.Services.AddSingleton<IPluginStatusSource, StatusSource>();
 
 builder.Services.AddSingleton<PluginSettingsStore>();
+builder.Services.AddSingleton<IReleases, GitHubReleases>();
 
 builder.Services.AddSingleton<StoreKey>();
 builder.Services.AddSingleton<BuildStore>();
@@ -69,6 +70,7 @@ SeedApi.Map(app);
 DeployApi.Map(app);
 ApplianceApi.Map(app);
 SettingsApi.Map(app);
+AboutApi.Map(app);
 
 // Also answers --export-openapi, with which the build writes api.json.
 app.RunVspcPlugin(args);

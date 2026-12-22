@@ -20,6 +20,7 @@ import type { PluginSettings } from '#/core/settings';
 /** The features the administrator hides leave the menu. Their pages still answer at their address. */
 const isShown = (path: string | undefined, settings: PluginSettings | null): boolean =>
     path === RoutePaths.GettingStarted
+    || path === RoutePaths.About
     || (path === RoutePaths.Builds && !!settings?.seedIso)
     || (path === RoutePaths.Deployments && !!settings?.deployments)
     || (path === RoutePaths.Management && !!settings?.management);

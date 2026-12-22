@@ -1,3 +1,4 @@
+using AutodeployVspc.Service.Hosting;
 using AutodeployVspc.Service.Appliances;
 using AutodeployVspc.Service.Deployments;
 using AutodeployVspc.Service.Engine;
@@ -92,6 +93,12 @@ internal sealed class FakeHost : IHostClient
     }
 }
 
+internal sealed class FakeReleases : IReleases
+{
+    public Version Latest { get; set; } = new(1, 0, 0);
+    public Task<Version> LatestAsync(CancellationToken cancellationToken) => Task.FromResult(Latest);
+}
+
 internal sealed class FakeAudit : IVspcAuditLog
 {
     public List<VspcAuditEvent> Events { get; } = new();
@@ -134,6 +141,7 @@ internal sealed class PluginFactory : PluginHostFixtureBase<Program>
     public FakeVbrProxy Vbr { get; } = new();
     public FakeHost Host { get; } = new();
     public FakeAudit Audit { get; } = new();
+    public FakeReleases Releases { get; } = new();
 
     protected override bool TrustUnsignedCallers => Unsigned;
 
@@ -161,6 +169,7 @@ internal sealed class PluginFactory : PluginHostFixtureBase<Program>
         services.AddSingleton<IVspcAttach>(Attach);
         services.AddSingleton<IVbrProxy>(Vbr);
         services.AddSingleton<IHostClient>(Host);
+        services.AddSingleton<IReleases>(Releases);
         // No VSPC plugin registry in tests: unregistering at shutdown would wait four seconds for it.
         services.Remove(services.First(d => d.ServiceType == typeof(IHostedService)
             && d.ImplementationFactory?.Method.DeclaringType?.FullName?.Contains("VspcPluginHostBuilderExtensions") == true));

@@ -26,7 +26,7 @@ How to install the plugin **Autodeploy for VSPC**, check that it works, and buil
 Download `Autodeploy.Vspc.SeedIso.<version>.nupkg` from the [latest release](https://github.com/BaptisteTellier/autodeploy-vspc/releases/latest). Compare its checksum with the one of the release:
 
 ```powershell
-Get-FileHash .\Autodeploy.Vspc.SeedIso.3.4.1.nupkg
+Get-FileHash .\Autodeploy.Vspc.SeedIso.3.5.0.nupkg
 ```
 
 ---
@@ -39,7 +39,7 @@ Get-FileHash .\Autodeploy.Vspc.SeedIso.3.4.1.nupkg
 4. Follow the installation in the **notification bell**.
 5. Open **Autodeploy for VSPC** in the catalog. Its **Getting Started** page explains the steps. There you also choose the pages you use and, for each one, whether it has an entry in the *Home* menu of the portal. Reload the portal to see its menu change.
 
-**To update**, install a package with a higher version over it. VSPC refuses a lower version. The data is kept.
+**To update**, look for a new version with *Check for updates* on the **About** page, or on GitHub. Then install the package with the higher version over the old one. VSPC refuses a lower version. The data is kept.
 
 **From version 2.x**, the plugin copies the builds, their key, the deployments and the connections from `%ProgramData%\AutodeployVspc` at its first start. It does so only when that folder belongs to SYSTEM, the Administrators group or the service account. It never deletes the old folder, which holds encrypted secrets. Delete it yourself once you have checked the history.
 
@@ -98,6 +98,7 @@ The settings are in `appsettings.json`, in the `service\` folder that VSPC insta
 | "The backup servers could not be read from VSPC" | The plugin's API key is missing, or is not a Portal Administrator's | *Configuration → Catalog*, gear of the plugin, *Change REST API Key*. |
 | The test of a backup server through VSPC fails | *REST API Proxying* is off, or the management agent is older than 9.4 | Turn it on, update the agent. |
 | "does not answer on port 10443" | The server does not reach the appliance, or it is older than 13.2 | Open port 10443 to the appliance. |
+| *Check for updates* does not reach GitHub | The server has no access to api.github.com on port 443 | Look at the [releases](https://github.com/BaptisteTellier/autodeploy-vspc/releases) from your browser. |
 | "The deployment engine is not available" | `autodeploy-web.exe` is missing or blocked by the antivirus | Check `service\engine\autodeploy-web.exe` and the `[engine]` lines of the logs. |
 | "connect: … refused" or "timeout" | The server does not reach the hypervisor | Open the flow. |
 | A deployment stays in *installing*, then fails at the wiring | The server does not reach the VM on port 9419 | Open the route to the tenant's network, or deploy without the wiring. |
@@ -160,7 +161,7 @@ VSPC installs only **signed** packages.
 .\build.bat
 ```
 
-The script builds the Go engine, the UI, then the service and its package, and signs the package. The result is `build\Autodeploy.Vspc.SeedIso.3.4.1.nupkg`, about 28 MB.
+The script builds the Go engine, the UI, then the service and its package, and signs the package. The result is `build\Autodeploy.Vspc.SeedIso.3.5.0.nupkg`, about 28 MB.
 
 - `Signed package:` at the end means that it worked.
 - The warning `NU3018 UntrustedRoot` is expected with the lab certificate.

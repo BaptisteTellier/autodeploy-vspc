@@ -1,4 +1,4 @@
-import { BookOpen, BookOpenFilled, Widgets, List, ListFilled, PlayGear, PlayGearFilled } from '@veeam/icons';
+import { BookOpen, BookOpenFilled, InfoCircle, InfoCircleFilled, Widgets, List, ListFilled, PlayGear, PlayGearFilled } from '@veeam/icons';
 import { RouteLevels } from '@veeam-vspc/shared/vspc/stores';
 
 import type { VspcAppRouteItem } from '@veeam-vspc/shared/components';
@@ -6,6 +6,7 @@ import type { VspcAppRouteItem } from '@veeam-vspc/shared/components';
 import type { TemplateLang } from '#/configs/languages';
 
 import { RouteIds, RoutePaths } from '#/configs/enums';
+import { AboutPage } from '#/views/pages/AboutPage';
 import { BuildsPage } from '#/views/pages/BuildsPage';
 import { DeploymentsPage } from '#/views/pages/DeploymentsPage';
 import { GettingStartedPage } from '#/views/pages/GettingStartedPage';
@@ -45,6 +46,14 @@ export const allRoutes: Record<RouteIds, VspcAppRouteItem> = {
         level: RouteLevels.NavMenuItem,
         navNameKey: 'APPLIANCE_MANAGEMENT' as TemplateLang['APPLIANCE_MANAGEMENT'],
     },
+    [RouteIds.About]: {
+        path: RoutePaths.About,
+        exact: true,
+        component: AboutPage,
+        navIcon: ({ active }) => (active ? <InfoCircleFilled /> : <InfoCircle />),
+        level: RouteLevels.NavMenuItem,
+        navNameKey: 'ABOUT' as TemplateLang['ABOUT'],
+    },
     // The same pages in the portal's own menu. No `level`: the portal draws the menu around the frame,
     // and the page brings its own title.
     [RouteIds.InternalBuilds]: { path: RoutePaths.InternalBuilds, exact: true, component: () => <BuildsPage internal /> },
@@ -53,4 +62,4 @@ export const allRoutes: Record<RouteIds, VspcAppRouteItem> = {
 };
 
 /** The pages of the plugin window, in menu order. */
-export const pluginRoutes: VspcAppRouteItem[] = [allRoutes[RouteIds.GettingStarted], allRoutes[RouteIds.Builds], allRoutes[RouteIds.Deployments], allRoutes[RouteIds.Management]];
+export const pluginRoutes: VspcAppRouteItem[] = [allRoutes[RouteIds.GettingStarted], allRoutes[RouteIds.Builds], allRoutes[RouteIds.Deployments], allRoutes[RouteIds.Management], allRoutes[RouteIds.About]];

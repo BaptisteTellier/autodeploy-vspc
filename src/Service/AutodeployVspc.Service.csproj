@@ -22,7 +22,7 @@
 
     <!-- The plugin's own version: raise it for every package, VSPC refuses to go back. -->
     <PluginInheritsProductVersion>false</PluginInheritsProductVersion>
-    <PluginVersion>3.4.1</PluginVersion>
+    <PluginVersion>3.5.0</PluginVersion>
     <PluginUseDb>false</PluginUseDb>
     <!-- For REST API Proxying: adding a proxy or a repository to a backup server that only VSPC reaches. The key has the
          rights of the user who installs the plugin; the proxying needs a Portal Administrator. -->
@@ -41,6 +41,8 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="AutodeployVspc.Tests" />
+    <!-- Read by GitHubReleases for the About page. -->
+    <AssemblyMetadata Include="PluginVersion" Value="$(PluginVersion)" />
     <ProjectReference Include="..\Seed\AutodeployVspc.Seed.csproj" />
   </ItemGroup>
 
