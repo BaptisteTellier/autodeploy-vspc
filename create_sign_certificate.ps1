@@ -22,7 +22,7 @@ $password = ConvertTo-SecureString -String $plain -Force -AsPlainText
 
 Export-PfxCertificate -Cert $cert -FilePath ".\sign.p12" -Password $password | Out-Null
 Set-Content -Path ".\sign.p12.password" -Value $plain -NoNewline -Encoding ascii
-# Public part only, to trust the lab certificate on the VSPC server if it asks for it.
+# Public part only, to recognize the packages signed with it.
 Export-Certificate -Cert $cert -FilePath ".\sign.cer" | Out-Null
 
 # The private key stays only in sign.p12.

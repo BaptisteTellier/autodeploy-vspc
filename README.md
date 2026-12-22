@@ -4,6 +4,8 @@
 
 [![Security](https://github.com/BaptisteTellier/autodeploy-vspc/actions/workflows/security.yml/badge.svg)](https://github.com/BaptisteTellier/autodeploy-vspc/actions/workflows/security.yml)
 [![VSPC](https://img.shields.io/badge/VSPC-9.4-00B336.svg)](https://www.veeam.com/)
+[![Release](https://img.shields.io/github/v/release/BaptisteTellier/autodeploy-vspc)](https://github.com/BaptisteTellier/autodeploy-vspc/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Veeam](https://img.shields.io/badge/Veeam%20appliances-13.2-00B336.svg)](https://www.veeam.com/)
 
 It brings [autodeploy](https://github.com/BaptisteTellier/autodeploy) and [autodeploy-web](https://github.com/BaptisteTellier/autodeploy-web) into the console of a Veeam Cloud & Service Provider:
@@ -23,6 +25,7 @@ It brings [autodeploy](https://github.com/BaptisteTellier/autodeploy) and [autod
 ## Contents
 
 - [Requirements](#requirements)
+- [Install](#install)
 - [Seed ISO Builds](#seed-iso-builds)
 - [Deployments](#deployments)
 - [Appliance Management](#appliance-management)
@@ -30,7 +33,6 @@ It brings [autodeploy](https://github.com/BaptisteTellier/autodeploy) and [autod
 - [Network requirements](#network-requirements)
 - [Architecture](#architecture)
 - [Security](#security)
-- [Build and install](#build-and-install)
 - [Development](#development)
 - [Licence](#licence)
 
@@ -43,6 +45,16 @@ It brings [autodeploy](https://github.com/BaptisteTellier/autodeploy) and [autod
 - Veeam appliances **13.2.0.193** or later.
 - About 100 MB on the VSPC server. Nothing else to install there: no PowerShell module, no WSL, no Docker.
 - For deployments: a supported hypervisor, with the stock Veeam ISO already on its storage.
+
+---
+
+## Install
+
+1. Download `Autodeploy.Vspc.SeedIso.<version>.nupkg` from the **[latest release](https://github.com/BaptisteTellier/autodeploy-vspc/releases/latest)**.
+2. In VSPC, open **Configuration → Catalog → Upload Custom Plugin** and choose the file.
+3. Follow the installation in the notification bell, then open **Autodeploy for VSPC** in the catalog.
+
+To update, upload a newer package over the installed one: the data is kept. The checks and the troubleshooting are in **[docs/INSTALL.md](docs/INSTALL.md)**.
 
 ---
 
@@ -268,7 +280,7 @@ Everything is in the plugin's data folder on the VSPC server, by default `%Progr
 | The certificates of the appliances are not checked, because they are self-signed. Appliance Management sends its API key over that connection, and adding a node to a deployed VSA sends the `veeamadmin` password. | Keep the management network between VSPC and the appliances trusted. |
 | During a deployment, the `veeamadmin` password is in clear text in the protected folder. | Change the password after the deployment if this matters to you. |
 | The plugin has a VSPC API key with the rights of the administrator who installs it. It is used only to reach backup servers through VSPC. | Install the plugin with a dedicated Portal Administrator account. |
-| The lab signing certificate is self-signed. | Sign your packages with a real code-signing certificate in production. |
+| The released package is signed with a self-signed certificate. VSPC accepts it, but it does not prove who made the package. | Download it from this repository only, and compare its SHA-256 with the one of the release. |
 
 ### Dependencies
 
@@ -288,9 +300,9 @@ The checks and the tests that need Veeam's packages run in a private workspace r
 
 ---
 
-## Build and install
+## Development
 
-The complete procedure, with the checks and the troubleshooting, is in **[docs/INSTALL.md](docs/INSTALL.md)**. In short:
+The released package is enough to use the plugin. Building it is for people who change it, and needs Veeam's plugin template, which this repository does not contain.
 
 1. Install the .NET SDK 10, Node.js 24, Go 1.26.12 or later, and Git. Building needs Windows.
 2. Clone with the submodule:
@@ -317,11 +329,7 @@ The complete procedure, with the checks and the troubleshooting, is in **[docs/I
    .\build.bat
    ```
 
-6. In VSPC, open **Configuration → Catalog → Upload Custom Plugin** and choose the package.
-
----
-
-## Development
+The details are in [docs/INSTALL.md](docs/INSTALL.md#build-the-package-yourself). To run the tests:
 
 ```powershell
 dotnet test tests/AutodeployVspc.Tests -p:SkipPluginUiBuild=true
@@ -337,6 +345,8 @@ dotnet test tests/AutodeployVspc.Tests -p:SkipPluginUiBuild=true
 
 ## Licence
 
-Veeam's plugin SDK and UI kit, and the files that come from Veeam's plugin template, stay the property of Veeam. The UI kit is under [Veeam's licence](LICENSE-VEEAM-SDK.txt).
+The code of this project is under the [MIT licence](LICENSE).
+
+That licence does not cover Veeam's work. Veeam's plugin SDK and UI kit, and the files that come from Veeam's plugin template, stay the property of Veeam. The UI kit is under [Veeam's licence](LICENSE-VEEAM-SDK.txt).
 
 Veeam and Veeam Service Provider Console are trademarks of Veeam Software.

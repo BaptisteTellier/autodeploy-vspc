@@ -1,19 +1,8 @@
 # Installing Autodeploy for VSPC
 
-How to build the package, install it in VSPC and check that it works. Package: `Autodeploy.Vspc.SeedIso.3.4.1.nupkg`, plugin **Autodeploy for VSPC**.
+How to install the plugin **Autodeploy for VSPC**, check that it works, and build it yourself if you want to change it.
 
 ## 1. Requirements
-
-### Build computer (Windows)
-
-| Tool | Version | Used for |
-|---|---|---|
-| .NET SDK | 10 (exact version in `global.json`) | Service, tests, package |
-| Node.js | 24 | UI |
-| Go | 1.26.12 or later (downloaded by `GOTOOLCHAIN` when yours is older) | Deployment engine |
-| Git | any | Submodule `engine/autodeploy-web` |
-| PowerShell | 7 | Lab signing certificate |
-| Veeam's plugin template | 9.4.0.37477 | SDK and UI kit packages |
 
 ### VSPC server
 
@@ -32,51 +21,13 @@ How to build the package, install it in VSPC and check that it works. Package: `
 
 ---
 
-## 2. Build the package
+## 2. Get the package
+
+Download `Autodeploy.Vspc.SeedIso.<version>.nupkg` from the [latest release](https://github.com/BaptisteTellier/autodeploy-vspc/releases/latest). Compare its checksum with the one of the release:
 
 ```powershell
-git clone --recurse-submodules https://github.com/BaptisteTellier/autodeploy-vspc.git
+Get-FileHash .\Autodeploy.Vspc.SeedIso.3.4.1.nupkg
 ```
-
-```powershell
-cd autodeploy-vspc
-```
-
-### 2.1 Veeam's packages (once)
-
-The build needs the packages of Veeam's plugin template. This script checks them against the expected checksums and copies them into `redist\` and `npm_packages\`:
-
-```powershell
-.\tools\get-veeam-packages.ps1 -Template C:\path\to\Veeam.VSPC.Plugin.Template-9.4.0.37477
-```
-
-### 2.2 Signing certificate (once)
-
-VSPC installs only **signed** packages.
-
-- **Lab**: this creates a self-signed certificate, `sign.p12`, with a random password in `sign.p12.password`. Git ignores both, and `build.bat` reads them.
-
-  ```powershell
-  .\create_sign_certificate.ps1
-  ```
-
-- **Production**: use your code-signing certificate. Copy it to `sign.p12` at the root of the repository, then give its password:
-
-  ```powershell
-  $env:SIGN_CERT_PASSWORD = '<password of the certificate>'
-  ```
-
-### 2.3 Build
-
-```powershell
-.\build.bat
-```
-
-The script builds the Go engine, the UI, then the service and its package, and signs the package. The result is `build\Autodeploy.Vspc.SeedIso.3.4.1.nupkg`, about 28 MB.
-
-- `Signed package:` at the end means that it worked.
-- The warning `NU3018 UntrustedRoot` is expected with the lab certificate.
-- Without `sign.p12`, the package is **not signed** and the script stops with a message. VSPC would refuse it.
 
 ---
 
@@ -136,8 +87,8 @@ The settings are in `appsettings.json`, in the `service\` folder that VSPC insta
 
 | Symptom | Likely cause | What to do |
 |---|---|---|
-| The installation fails at once | The package is not signed | Run `build.bat` again with `sign.p12`. |
-| The installation fails on the signature | VSPC does not trust the lab certificate | On the VSPC server, import `sign.cer` into *Local Computer → Trusted People* and *Trusted Root Certification Authorities*, or sign with a trusted code-signing certificate. |
+| The installation fails at once | You built the package without signing it | Run `build.bat` again with `sign.p12`. |
+| The installation fails on the signature | The package was changed after it was signed, or your VSPC was set to refuse self-signed certificates | Download it again and compare its SHA-256. By default, VSPC accepts a self-signed certificate: do not add it to the trusted root authorities. |
 | The plugin stays "Disconnected" | The service did not start or did not register | Read the plugin's logs and VSPC's `PluginLibrary.log`, then disable and enable the plugin. |
 | "The plugin's data folder … could not be restricted" | Its rights cannot be set, or it holds a junction | Fix the rights or remove the junction in `data`, then disable and enable the plugin. |
 | 401 | A direct call to the plugin's port | Open the plugin from the portal. |
@@ -151,3 +102,66 @@ The settings are in `appsettings.json`, in the `service\` folder that VSPC insta
 | "connect: … refused" or "timeout" | The server does not reach the hypervisor | Open the flow. |
 | A deployment stays in *installing*, then fails at the wiring | The server does not reach the VM on port 9419 | Open the route to the tenant's network, or deploy without the wiring. |
 | *Retry* or *Re-wire* asks for the hypervisor password | The engine restarted; it keeps no password in memory | Type it, or use a connection saved with its password. |
+
+---
+
+## Build the package yourself
+
+You need this only to change the plugin.
+
+### Build computer (Windows)
+
+| Tool | Version | Used for |
+|---|---|---|
+| .NET SDK | 10 (exact version in `global.json`) | Service, tests, package |
+| Node.js | 24 | UI |
+| Go | 1.26.12 or later (downloaded by `GOTOOLCHAIN` when yours is older) | Deployment engine |
+| Git | any | Submodule `engine/autodeploy-web` |
+| PowerShell | 7 | Lab signing certificate |
+| Veeam's plugin template | 9.4.0.37477 | SDK and UI kit packages |
+
+### Code
+
+```powershell
+git clone --recurse-submodules https://github.com/BaptisteTellier/autodeploy-vspc.git
+```
+
+```powershell
+cd autodeploy-vspc
+```
+
+### Veeam's packages (once)
+
+The build needs the packages of Veeam's plugin template. This script checks them against the expected checksums and copies them into `redist\` and `npm_packages\`:
+
+```powershell
+.\tools\get-veeam-packages.ps1 -Template C:\path\to\Veeam.VSPC.Plugin.Template-9.4.0.37477
+```
+
+### Signing certificate (once)
+
+VSPC installs only **signed** packages.
+
+- **Lab**: this creates a self-signed certificate, `sign.p12`, with a random password in `sign.p12.password`. Git ignores both, and `build.bat` reads them.
+
+  ```powershell
+  .\create_sign_certificate.ps1
+  ```
+
+- **Production**: use your code-signing certificate. Copy it to `sign.p12` at the root of the repository, then give its password:
+
+  ```powershell
+  $env:SIGN_CERT_PASSWORD = '<password of the certificate>'
+  ```
+
+### Build
+
+```powershell
+.\build.bat
+```
+
+The script builds the Go engine, the UI, then the service and its package, and signs the package. The result is `build\Autodeploy.Vspc.SeedIso.3.4.1.nupkg`, about 28 MB.
+
+- `Signed package:` at the end means that it worked.
+- The warning `NU3018 UntrustedRoot` is expected with the lab certificate.
+- Without `sign.p12`, the package is **not signed** and the script stops with a message. VSPC would refuse it.
