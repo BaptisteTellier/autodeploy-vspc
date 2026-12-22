@@ -33,7 +33,7 @@ It brings [autodeploy](https://github.com/BaptisteTellier/autodeploy) and [autod
 - [Network requirements](#network-requirements)
 - [Architecture](#architecture)
 - [Security](#security)
-- [Licence](#licence)
+- [License](#license)
 
 ---
 
@@ -294,10 +294,10 @@ Everything is in the plugin's data folder on the VSPC server, by default `%Progr
 
 ---
 
-## Licence
+## License
 
-The code of this project is under the [MIT licence](LICENSE).
-
-That licence does not cover Veeam's work. Veeam's plugin SDK and UI kit, and the files that come from Veeam's plugin template, stay the property of Veeam. The UI kit is under [Veeam's licence](LICENSE-VEEAM-SDK.txt).
+- The code of this project is under the [MIT License](LICENSE).
+- The Veeam UI Kit, which the released package includes, is **not** covered by the MIT License. It is Veeam's proprietary UI Kit, licensed under [LICENSE-VEEAM-SDK.txt](LICENSE-VEEAM-SDK.txt).
+- Veeam's plugin SDK is not covered by the MIT License either, and this repository does not publish it. The parts of it that the released package needs to run stay the property of Veeam.
 
 Veeam and Veeam Service Provider Console are trademarks of Veeam Software.
