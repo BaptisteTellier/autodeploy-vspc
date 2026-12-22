@@ -1,0 +1,67 @@
+#cloud-config
+write_files:
+  - path: /opt/veeam/hostmanager/veeamhostmanager-init.cfg
+    permissions: '0600'
+    content: |
+      {
+        "veeamadmin": {
+          "password": "$6$O3epYrKfze/qF.Kn$zT3F28rfT4gT1cUmOTpY.bycp58cZvnrdXpjmFtz1vOTDh27.1AyFoAIFTcfrO/spBn6H.hpPqtO4b2RGIbk7.",
+          "isPasswordCrypted": true,
+          "isMfaEnabled": true,
+          "isTempPassword": true
+        },
+        "veeamso": {
+          "isEnabled": true,
+          "password": "$6$XatOAuI7qFaugVtj$S1yF5YQAWQP6.lOe7gV5fZJNrroe4rKLtnakGltOJBNsLxbd2yt38YBEk/oAMXdKfPOi1mTkvo7ln2pkL/6FA0",
+          "isPasswordCrypted": true,
+          "isMfaEnabled": true,
+          "isTempPassword": true
+        },
+        "domain": {
+          "address": "corp.example.local",
+          "oneTimePassword": "OneTime-Pw-123",
+          "computerOU": "OU=Veeam,DC=corp,DC=example,DC=local"
+        },
+        "users": [
+          {
+            "name": "svc-auto",
+            "password": "$6$67.C66hZMFydfmDm$/SdJ9pO8H/VW35Xxa.5KxSXYZcr9WvgugRkMhdyYONUsiMRGoNVbXR9Iqy2t48U9yiNv611xBfr1v2..uoFXb.",
+            "isPasswordCrypted": true,
+            "role": "Service Account",
+            "description": "Automation"
+          },
+          {
+            "name": "ops",
+            "password": "$6$djxpS1NuBvQSY6xF$C2pb2MIxz1E6CL23JoDwJISeXvai7rmVsBX1Cosj65Y.nstUtJjvCJdHsTQRV1fbh.P/QcyCvX2la9NE8Pwj41",
+            "isPasswordCrypted": true,
+            "role": "User",
+            "isTempPassword": true,
+            "vbrRoles": [
+              "Backup Operator",
+              "Restore Operator"
+            ]
+          },
+          {
+            "name": "so2",
+            "password": "$6$fNK.C3F3/Rl.ynyp$4/lUfwGRhHtSTaaCDYb2ht/A/aw.X.FvXsF2I8a9W1C.6URucyL/4xfqawdUeP/q6SwVuz.qrszwgUlRz8Ten0",
+            "isPasswordCrypted": true,
+            "role": "Security Officer"
+          }
+        ],
+        "highAvailability": {
+          "enabled": true,
+          "timeout": 3600
+        },
+        "externalManagersInstallation": {
+          "enabled": true,
+          "timeout": 604800
+        }
+      }
+  - path: /etc/hosts
+    append: true
+    owner: 'root:root'
+    permissions: '0644'
+    content: |
+      # --- autodeploy: custom entries (begin) ---
+      192.168.1.20 proxy01
+      # --- autodeploy: custom entries (end) ---

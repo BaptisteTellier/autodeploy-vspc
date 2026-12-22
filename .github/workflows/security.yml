@@ -1,0 +1,111 @@
+name: Security
+
+# Known-vulnerability (CVE) checks of the dependencies, secret scan and SBOM.
+# Runs on every push and pull request, and every Monday so new CVEs in unchanged
+# dependencies are found too.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Needs Veeam's packages, which only the private workspace repository holds.
+  dependencies:
+    if: endsWith(github.repository, '-workspace')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          submodules: true
+
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      # Blocking: a NuGet package (direct or transitive) with a known vulnerability
+      # in the GitHub Advisory Database fails the run.
+      - name: NuGet vulnerable packages
+        run: |
+          dotnet restore AutodeployVspc.sln
+          dotnet list AutodeployVspc.sln package --vulnerable --include-transitive --format json > nuget-vulnerabilities.json
+          count=$(jq '[.projects[].frameworks[]? | (.topLevelPackages[]?, .transitivePackages[]?)] | length' nuget-vulnerabilities.json)
+          dotnet list AutodeployVspc.sln package --vulnerable --include-transitive | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$count" -gt 0 ]; then echo "::error::$count vulnerable NuGet package(s)"; exit 1; fi
+
+      # Report only for now: most advisories come from the vendored Veeam SDK packages
+      # (npm_packages/*.tgz) and their dependencies, which this repository cannot upgrade.
+      # Set NPM_AUDIT_BLOCKING to true once the SDK is clean.
+      - name: npm audit (UI runtime dependencies)
+        working-directory: src/UI
+        env:
+          NPM_AUDIT_BLOCKING: 'false'
+        run: |
+          npm audit --omit=dev --json > ../../npm-audit.json || true
+          jq -r '"npm audit: \(.metadata.vulnerabilities.critical) critical, \(.metadata.vulnerabilities.high) high, \(.metadata.vulnerabilities.moderate) moderate, \(.metadata.vulnerabilities.low) low"' ../../npm-audit.json | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$NPM_AUDIT_BLOCKING" = "true" ]; then npm audit --omit=dev --audit-level=high; fi
+
+      # CycloneDX SBOMs: import them in Dependency-Track, or scan them later with
+      # `grype sbom:<file>` / `trivy sbom <file>` to find CVEs published after the release.
+      - name: SBOM (CycloneDX)
+        run: |
+          dotnet tool install --global CycloneDX --version 6.3.2
+          mkdir -p sbom
+          dotnet-CycloneDX AutodeployVspc.sln -t -o sbom -fn nuget.cdx.json -F Json
+          (cd src/UI && npm ci --ignore-scripts --no-audit && npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --omit dev --output-file ../../sbom/ui.cdx.json)
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: security-reports
+          path: |
+            nuget-vulnerabilities.json
+            npm-audit.json
+            sbom/
+
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: true
+
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          # Latest 1.26 patch: older toolchains have known standard-library vulnerabilities.
+          go-version: '1.26'
+          check-latest: true
+          cache: false
+
+      # Blocking: a Go module of the deployment engine with a known vulnerability that its
+      # code actually calls (govulncheck analyses reachability, for the Windows build).
+      - name: Go vulnerabilities (deployment engine)
+        working-directory: engine/autodeploy-web
+        # bash: with pipefail, so that the pipe to tee does not hide a failure.
+        shell: bash
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          GOOS=windows GOARCH=amd64 "$(go env GOPATH)/bin/govulncheck" ./... | tee -a "$GITHUB_STEP_SUMMARY"
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      # Blocking: a secret committed anywhere in the history (keys, tokens, passwords).
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git /repo --config /repo/.gitleaks.toml --gitleaks-ignore-path /repo/.gitleaksignore --redact --verbose

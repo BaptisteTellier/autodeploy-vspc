@@ -1,0 +1,22 @@
+{
+    "compilerOptions": {
+        "noEmit": true,
+        "jsx": "react-jsx",
+        "target": "ESNext",
+        "module": "ESNext",
+        "lib": ["dom", "esnext", "DOM.Iterable"],
+        "moduleResolution": "bundler",
+        "skipLibCheck": true,
+        "strict": true,
+        "isolatedModules": true,
+        "resolveJsonModule": true,
+        "esModuleInterop": true,
+        "useDefineForClassFields": true,
+        "experimentalDecorators": true,
+        "paths": {
+            "#/*": ["./src/*"]
+        },
+        "types": ["vitest/globals", "@testing-library/jest-dom", "vite/client"]
+    },
+    "include": ["src/**/*.*", "node_modules/@veeam-vspc/shared/global.d.ts", "node_modules/@veeam-vspc/shared/axios.d.ts", "vite.config.ts", "vite-config/*.ts", "vitest.config.shared.ts"]
+}

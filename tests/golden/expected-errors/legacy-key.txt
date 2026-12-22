@@ -1,0 +1,1 @@
+Seed mode (LegacyISOPatch false or absent) does not accept: GrubTimeout. Set "LegacyISOPatch": true to keep the patched-ISO flow, or remove these keys.

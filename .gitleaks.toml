@@ -1,0 +1,12 @@
+# gitleaks: default rules, minus the files that hold test-only values on purpose.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures and SDK sample files"
+paths = [
+  '''^tests/''',
+  '''^npm_packages/mock-server/''',
+  '''^create_sign_certificate\.ps1$''',
+  '''^build\.(bat|sh)$''',
+]

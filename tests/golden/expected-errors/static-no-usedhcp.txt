@@ -1,0 +1,1 @@
+UseDHCP is not set but StaticIP is present. Seed mode defaults to DHCP: set "UseDHCP": false to use the static IP, or "UseDHCP": true to ignore it.

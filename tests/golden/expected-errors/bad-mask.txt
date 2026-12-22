@@ -1,0 +1,1 @@
+Subnet is not a contiguous mask (all 1 bits must come before the 0 bits).

@@ -1,0 +1,1 @@
+InstallMode must be 'install', 'reinstall' or 'none'.

@@ -1,0 +1,72 @@
+#cloud-config
+write_files:
+  - path: /opt/veeam/hostmanager/veeamhostmanager-init.cfg
+    permissions: '0600'
+    content: |
+      {
+        "veeamadmin": {
+          "password": "$6$10zQsELJhr6P1hRQ$q3UU0RO9nycZzufWH/GSP76Yn.qKM3ivvw1k7QSX1R6yPpgqKW4L9PGbjfwoyN4tutxc8nrKvvvNzTcwSuGRG1",
+          "isPasswordCrypted": true,
+          "isMfaEnabled": true,
+          "mfaSecretKey": "JBSWY2DPEHPK2PXP",
+          "isTempPassword": false
+        },
+        "veeamso": {
+          "isEnabled": true,
+          "password": "$6$MnugWzwv6W9J16he$mxBPpTlLY3TQAKvC/c8uxJ/hr6npoqlvJOEFa5MXtaafQlZ1wy8y9qrip2muziCnh9l1xjat8STIgQYPoyExA0",
+          "isPasswordCrypted": true,
+          "isMfaEnabled": true,
+          "mfaSecretKey": "JBSWY2DPEHPK2PXP",
+          "isTempPassword": false,
+          "recoveryToken": "12345678-90ab-cdef-1234-567890abcdef"
+        },
+        "ntp": {
+          "servers": [
+            "ntp1.example.local",
+            "ntp2.example.local"
+          ],
+          "runSync": true,
+          "strict": true
+        },
+        "users": [
+          {
+            "name": "monitoringadmin",
+            "password": "$6$VUrX.sPqCrTIiSHI$Lwcs6.Ti2ZkYfh9Jvk968aEMNxWLkImj6jNSev5HDZ.A9Ub.AyOVnNs1O8T1PryHbxSy5uOySXh3TbhsY8GVZ/",
+            "isPasswordCrypted": true,
+            "role": "Host Administrator",
+            "description": "Monitoring account with an API key",
+            "isTempPassword": false,
+            "isMfaEnabled": true,
+            "mfaSecretKey": "MFRGGZDFMZTWQ2LK",
+            "apiKeys": [
+              {
+                "value": "vhmk_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                "name": "monitoring-key",
+                "description": "Read-only monitoring",
+                "scopes": [
+                  "monitoring"
+                ],
+                "validForDays": 365
+              }
+            ]
+          },
+          {
+            "name": "backupops",
+            "password": "$6$9K/dn/AZZ/SSqAhK$gbk/kvnp8LpNGQ1/IaKDkJA8C1gQs0luQrfU7b1wwzfUAhiO4ESflOKZRIu0wwHLZ9rvK0vaX3pSa2Vr2vxPz0",
+            "isPasswordCrypted": true,
+            "role": "User",
+            "vbrRoles": [
+              "Backup Operator",
+              "Restore Operator"
+            ]
+          }
+        ],
+        "highAvailability": {
+          "enabled": false,
+          "timeout": 28800
+        },
+        "externalManagersInstallation": {
+          "enabled": false,
+          "timeout": 1800
+        }
+      }

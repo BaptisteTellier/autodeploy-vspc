@@ -1,0 +1,1 @@
+Users[0].role must be one of: Host Administrator, Security Officer, User, Service Account (for ApplianceType 'VSA').

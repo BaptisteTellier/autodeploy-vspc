@@ -1,0 +1,2 @@
+# False positives: lists of form field names (no secret value).
+3354b5ea117cc7e22c9445c37d271f196a7788dc:src/UI/src/views/components/DeployWizard/deploy-form.ts:generic-api-key:267

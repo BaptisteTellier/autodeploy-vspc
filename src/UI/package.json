@@ -1,0 +1,58 @@
+{
+    "name": "autodeploy-vspc",
+    "version": "3.4.1",
+    "private": true,
+    "description": "Autodeploy for VSPC plugin UI",
+    "config": {
+        "pluginId": "28023b32-d86c-4d8a-87bf-674070b7fa30"
+    },
+    "scripts": {
+        "start": "vite",
+        "build:production": "vite build",
+        "check-types": "tsc -p . --noEmit",
+        "test": "vitest run --pass-with-no-tests"
+    },
+    "type": "module",
+    "dependencies": {
+        "@veeam-vspc/shared": "file:../../npm_packages/veeam-vspc-shared-7.3.64.tgz",
+        "@veeam/components": "file:../../npm_packages/veeam-components-9.0.2.tgz",
+        "@veeam/icons": "file:../../npm_packages/veeam-icons-2.35.0.tgz",
+        "@veeam/unsupported-browser": "file:../../npm_packages/veeam-unsupported-browser-1.3.2.tgz",
+        "i18next": "^26.5.12",
+        "i18next-hmr": "^3.3.5",
+        "i18next-http-backend": "^4.0.10",
+        "i18next-resources-to-backend": "^1.2.4",
+        "mobx": "^6.16.1",
+        "mobx-react-lite": "^4.1.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-i18next": "^17.1.9",
+        "react-router-dom": "^7.18.5",
+        "styled-components": "^6.6.0"
+    },
+    "devDependencies": {
+        "@testing-library/jest-dom": "^6.9.1",
+        "@testing-library/react": "^16.3.3",
+        "@types/clone-deep": "^4.0.4",
+        "@types/lodash": "^4.17.28",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.0",
+        "jest-styled-components": "^7.4.1",
+        "jsdom": "^31.0.1",
+        "typescript": "^7.0.2",
+        "vite": "^8.3.6",
+        "vite-plugin-csp-guard": "^4.0.1",
+        "vite-plugin-static-copy": "^4.1.1",
+        "vitest": "^4.1.10"
+    },
+    "overrides": {
+        "@veeam/router": "file:../../npm_packages/veeam-router-1.10.0.tgz",
+        "@veeam/ui-plugin-contract-vbr-vspc": "file:../../npm_packages/veeam-ui-plugin-contract-vbr-vspc-3.9.0.tgz",
+        "@veeam/ui-plugin-core": "file:../../npm_packages/veeam-ui-plugin-core-1.5.0.tgz",
+        "@veeam/ui-plugin-host": "file:../../npm_packages/veeam-ui-plugin-host-1.2.3.tgz"
+    },
+    "imports": {
+        "#/*": "./src/*"
+    }
+}

@@ -1,0 +1,1 @@
+VeeamSoRecoveryToken must be a GUID in 8-4-4-4-12 hexadecimal form without braces (New-Guid).

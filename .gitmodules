@@ -1,0 +1,4 @@
+[submodule "engine/autodeploy-web"]
+	path = engine/autodeploy-web
+	url = https://github.com/BaptisteTellier/autodeploy-web.git
+	branch = master

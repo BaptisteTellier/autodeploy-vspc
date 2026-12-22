@@ -1,0 +1,1 @@
+Invalid ApplianceType 'VBR' in JSON. Must be one of: VSA, VIA, VIAiscsi, VIAHR

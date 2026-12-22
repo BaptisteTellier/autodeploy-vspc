@@ -1,0 +1,20 @@
+{
+    "version": "9.4.0.0",
+    "title": "Deployments",
+    "internals": [
+        {
+            "roles": [
+                "PortalAdministrator"
+            ],
+            "location": {
+                "pathFromRoot": [
+                    "",
+                    "home"
+                ],
+                "pagePath": "autodeployDeployments"
+            },
+            "groupId": "Autodeploy",
+            "groupTitle": "Autodeploy"
+        }
+    ]
+}

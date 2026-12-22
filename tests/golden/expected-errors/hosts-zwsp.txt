@@ -1,0 +1,1 @@
+HostsEntries entry 1 contains a control character or a byte order mark (U+200B). Each entry must be plain text: '<ip> <name> [alias...]'.

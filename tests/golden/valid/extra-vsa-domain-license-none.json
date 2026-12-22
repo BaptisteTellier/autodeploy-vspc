@@ -1,0 +1,26 @@
+{
+  "ApplianceType": "vsa",
+  "Hostname": "VBR-DOM-01",
+  "InstallMode": "none",
+  "UseDHCP": true,
+  "VeeamAdminPassword": "Pp0)Oo9(Ii8*Uu7&",
+  "VeeamAdminMfaSecretKey": "",
+  "VeeamAdminIsTempPassword": true,
+  "VeeamSoPassword": "Ll5^Kk4%Jj3$Hh2#",
+  "VeeamSoIsTempPassword": true,
+  "VeeamSoIsMfaEnabled": true,
+  "DomainAddress": "corp.example.local",
+  "DomainOneTimePassword": "OneTime-Pw-123",
+  "DomainComputerOU": "OU=Veeam,DC=corp,DC=example,DC=local",
+  "HighAvailabilityEnabled": true,
+  "HighAvailabilityTimeout": "3600",
+  "ExternalManagersInstallationEnabled": true,
+  "ExternalManagersInstallationTimeout": 604800,
+  "NtpServer": [],
+  "HostsEntries": "192.168.1.20 proxy01",
+  "Users": [
+    { "name": "svc-auto", "password": "Mm1!Nn2@Bb3#Vv4$", "role": "Service Account", "description": "Automation" },
+    { "name": "ops", "password": "Cc5%Xx6^Zz7&Aa8*", "role": "User", "isTempPassword": true, "vbrRoles": ["Backup Operator", "Restore Operator"] },
+    { "name": "so2", "password": "Ee1!Rr2@Tt3#Yy4$", "role": "Security Officer" }
+  ]
+}

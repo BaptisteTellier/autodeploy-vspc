@@ -1,0 +1,1 @@
+Gateway is not inside the StaticIP/Subnet network.

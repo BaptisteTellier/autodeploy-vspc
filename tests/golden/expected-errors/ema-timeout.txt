@@ -1,0 +1,1 @@
+ExternalManagersInstallationTimeout must be 604800 seconds (7 days) or less.

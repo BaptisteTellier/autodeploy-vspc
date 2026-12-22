@@ -1,0 +1,1 @@
+{ "Hostname": "h1", "VeeamAdminPassword": "Aa1!Bb2@Cc3#Dd4$", "HostsEntries": ["10.0.0.5 repo01\u2028runcmd: [touch, /tmp/pwned]"] }

@@ -1,0 +1,68 @@
+*.exp
+*.ipch
+*.metagen
+*.ncb
+*.nupkg
+*.obj
+*.opensdf
+*.pdb
+*.ReSharper
+*.sdf
+*.suo
+*.swp
+*.user
+*.log
+_ReSharper*
+*.userprefs
+*.exe
+*.dll
+*.p12
+*.vspscc
+
+.DS_Store
+.tools
+.build
+.vs
+.vscode
+.idea
+**/.idea
+bin/
+obj/
+packages/
+.localhistory/
+/.localfiles/
+*.DotSettings
+*.rsuser
+*.rdl.data
+/[Uu]pgrade[Ll]og*
+!Default.DotSettings
+!*.sln.DotSettings
+/*.binlog
+/build/
+**/build/**
+
+# Written by the plugin SDK next to the csproj at each build
+/src/Service/plugin.manifest.xml
+**/vspc-rest-spec/
+
+# Veeam's packages: not published. tools/get-veeam-packages.ps1 copies them from the plugin template.
+# (The private workspace repository tracks them: git add --force for a new one.)
+/redist/*.nupkg
+/npm_packages/*.tgz
+
+**/src/UI/build
+**/src/UI/node_modules
+
+# VSPC log bundles (customer data)
+/debug log/
+
+# local signing certificate and its password
+sign.p12
+sign.p12.password
+*.p12
+*.pfx
+sign.cer
+/engine/bin/
+
+# Original screenshots; the README uses docs/images
+/screenshot/
