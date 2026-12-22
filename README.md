@@ -282,7 +282,7 @@ Everything is in the plugin's data folder on the VSPC server, by default `%Progr
 | The certificates of the appliances are not checked, because they are self-signed. Appliance Management sends its API key over that connection, and adding a node to a deployed VSA sends the `veeamadmin` password. | Keep the management network between VSPC and the appliances trusted. |
 | During a deployment, the `veeamadmin` password is in clear text in the protected folder. | Change the password after the deployment if this matters to you. |
 | The plugin has a VSPC API key with the rights of the administrator who installs it. It is used only to reach backup servers through VSPC. | Install the plugin with a dedicated Portal Administrator account. |
-| The released package is signed with a self-signed certificate. VSPC accepts it, but it does not prove who made the package. | Download it from this repository only, and compare its SHA-256 with the one of the release. |
+| The released package is signed with a self-signed certificate. VSPC accepts it, but no authority vouches for its owner. | Download it from this repository only, and [check the signature](docs/INSTALL.md#2-get-the-package). |
 
 ### Checks
 

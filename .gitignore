@@ -58,10 +58,10 @@ packages/
 
 # local signing certificate and its password
 sign.p12
-sign.p12.password
+*.p12.password
 *.p12
 *.pfx
-sign.cer
+*.cer
 /engine/bin/
 
 # Original screenshots; the README uses docs/images

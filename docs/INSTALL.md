@@ -26,8 +26,22 @@ How to install the plugin **Autodeploy for VSPC** and check that it works.
 Download `Autodeploy.Vspc.SeedIso.<version>.nupkg` from the [latest release](https://github.com/BaptisteTellier/autodeploy-vspc/releases/latest). Compare its checksum with the one of the release:
 
 ```powershell
-Get-FileHash .\Autodeploy.Vspc.SeedIso.3.5.0.nupkg
+Get-FileHash .\Autodeploy.Vspc.SeedIso.3.5.1.nupkg
 ```
+
+From version 3.5.1, every release is signed with the same certificate, `CN=Autodeploy for VSPC, O=Baptiste Tellier`. Its SHA-256 fingerprint is:
+
+```
+3BCC96FC6E4B32326CBC93383B35D0F7A97D83BC30E22E932EB5CD7A613C396A
+```
+
+To read the signer of a package, with the .NET SDK:
+
+```powershell
+dotnet nuget verify --all .\Autodeploy.Vspc.SeedIso.3.5.1.nupkg -v n
+```
+
+The first *SHA256 hash* must be that fingerprint. The error `NU3018` is expected: the certificate is self-signed.
 
 ---
 
