@@ -1,1 +1,0 @@
-VeeamAdminPassword looks like a crypt hash: write the cleartext password, the script hashes it.

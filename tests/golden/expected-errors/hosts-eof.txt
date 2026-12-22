@@ -1,1 +1,0 @@
-HostsEntries contains an entry equal to 'EOF'. Legacy mode writes /etc/hosts through an EOF heredoc in the kickstart, so it would truncate the block. Remove that entry.

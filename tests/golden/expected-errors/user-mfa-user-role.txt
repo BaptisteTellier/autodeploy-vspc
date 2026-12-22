@@ -1,1 +1,0 @@
-Users[0].isMfaEnabled and Users[0].mfaSecretKey are only allowed for the Host Administrator and Security Officer roles.

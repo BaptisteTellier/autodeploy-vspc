@@ -1,1 +1,0 @@
-NtpStrict must be true or false (JSON boolean or the string "true"/"false").

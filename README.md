@@ -33,7 +33,6 @@ It brings [autodeploy](https://github.com/BaptisteTellier/autodeploy) and [autod
 - [Network requirements](#network-requirements)
 - [Architecture](#architecture)
 - [Security](#security)
-- [Development](#development)
 - [Licence](#licence)
 
 ---
@@ -239,7 +238,7 @@ flowchart LR
 | **Engine** (`engine/autodeploy-web`) | The deployment part of autodeploy-web, a git submodule built for Windows. The service starts it as a child process; it stops with the service. |
 | **Relay** (`src/Service/Vspc`) | Lets the engine reach a backup server through VSPC. |
 
-The full design, the data flows and the reasons behind them are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The source code is here so that you can read what the plugin does. Building it needs Veeam's plugin SDK, which this repository does not contain: use the [released package](https://github.com/BaptisteTellier/autodeploy-vspc/releases/latest).
 
 ---
 
@@ -285,64 +284,13 @@ Everything is in the plugin's data folder on the VSPC server, by default `%Progr
 | The plugin has a VSPC API key with the rights of the administrator who installs it. It is used only to reach backup servers through VSPC. | Install the plugin with a dedicated Portal Administrator account. |
 | The released package is signed with a self-signed certificate. VSPC accepts it, but it does not prove who made the package. | Download it from this repository only, and compare its SHA-256 with the one of the release. |
 
-### Dependencies
+### Checks
 
-The [Security workflow](.github/workflows/security.yml) runs on every pull request and every Monday:
-
-| Check | Where | A finding fails the run |
-|---|---|---|
-| `govulncheck` on the Go engine | This repository | Yes |
-| `gitleaks` on the whole git history | This repository | Yes |
-| Vulnerable NuGet packages, direct and transitive | Private workspace | Yes |
-| `npm audit` on the UI | Private workspace | No: most findings come from Veeam's UI packages, which this project cannot update |
-| CycloneDX inventory (SBOM) | Private workspace | No |
-
-The checks and the tests that need Veeam's packages run in a private workspace repository, because this repository does not publish those packages.
+- **On every change and every Monday**, the [Security workflow](.github/workflows/security.yml) looks for known vulnerabilities in the deployment engine and for secrets in the code.
+- **Before each release**, the .NET packages are checked too, and the automatic tests run. This happens in a private repository, because it needs Veeam's packages.
+- **The UI packages of Veeam** have known vulnerabilities that this project cannot fix: only Veeam can update them.
 
 **Found a vulnerability?** Please report it privately with *Security → Report a vulnerability*, not in a public issue.
-
----
-
-## Development
-
-The released package is enough to use the plugin. Building it is for people who change it, and needs Veeam's plugin template, which this repository does not contain.
-
-1. Install the .NET SDK 10, Node.js 24, Go 1.26.12 or later, and Git. Building needs Windows.
-2. Clone with the submodule:
-
-   ```powershell
-   git clone --recurse-submodules https://github.com/BaptisteTellier/autodeploy-vspc.git
-   ```
-
-3. Get Veeam's plugin template for VSPC 9.4 (`Veeam.VSPC.Plugin.Template-9.4.0.37477`) from Veeam, and copy its packages:
-
-   ```powershell
-   .\tools\get-veeam-packages.ps1 -Template C:\path\to\Veeam.VSPC.Plugin.Template-9.4.0.37477
-   ```
-
-4. Create a lab signing certificate, once:
-
-   ```powershell
-   .\create_sign_certificate.ps1
-   ```
-
-5. Build the signed package, `build\Autodeploy.Vspc.SeedIso.3.5.0.nupkg`:
-
-   ```powershell
-   .\build.bat
-   ```
-
-The details are in [docs/INSTALL.md](docs/INSTALL.md#build-the-package-yourself). To run the tests:
-
-```powershell
-dotnet test tests/AutodeployVspc.Tests -p:SkipPluginUiBuild=true
-```
-
-- **Start with** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [AGENTS.md](AGENTS.md): design, rules, known traps of the SDK.
-- **The service does not start alone**: VSPC gives it its certificates. The tests run the real host with a simulated VSPC.
-- **UI**: `npm ci`, `npm run check-types` and `npm test` in `src/UI`.
-- **Engine**: its code and its tests are in [autodeploy-web](https://github.com/BaptisteTellier/autodeploy-web).
-- **After a new autodeploy version**: run `tools/regen-golden.ps1 -Ref <commit>`, then adapt the port until the tests pass.
 
 ---
 

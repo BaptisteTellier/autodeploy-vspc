@@ -1,1 +1,0 @@
-{ "Hostname": "h1", "VeeamAdminPassword": "Aa1!Bb2@Cc3#Dd4$", "Users": [ { "name": "u", "password": "Zz9(Yy8)Xx7-Ww6+", "role": "Host Administrator", "isTempPassword": false, "apiKeys": [ { "value": "vhmk_x", "name": "k" } ] } ] }

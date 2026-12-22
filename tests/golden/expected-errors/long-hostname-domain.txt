@@ -1,1 +1,0 @@
-Hostname must be 15 characters or fewer when DomainAddress is set (Veeam domain join rule).

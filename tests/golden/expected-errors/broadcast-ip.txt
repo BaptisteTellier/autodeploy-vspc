@@ -1,1 +1,0 @@
-StaticIP is the network or broadcast address of its subnet.

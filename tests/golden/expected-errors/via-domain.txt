@@ -1,1 +1,0 @@
-DomainAddress (domain join) is only supported for ApplianceType='VSA'. Current ApplianceType is 'VIA'.

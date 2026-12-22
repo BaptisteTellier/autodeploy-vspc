@@ -1,1 +1,0 @@
-DomainAddress needs exactly one of DomainOneTimePassword or DomainKerberosTicketBase64.

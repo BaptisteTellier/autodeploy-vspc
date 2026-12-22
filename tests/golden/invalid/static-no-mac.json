@@ -1,1 +1,0 @@
-{ "Hostname": "h1", "VeeamAdminPassword": "Aa1!Bb2@Cc3#Dd4$", "UseDHCP": false, "StaticIP": "10.0.0.5", "Subnet": "255.255.255.0", "Gateway": "10.0.0.1", "DNSServers": ["10.0.0.2"] }

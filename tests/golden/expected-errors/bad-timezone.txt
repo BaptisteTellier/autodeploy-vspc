@@ -1,1 +1,0 @@
-Timezone 'Romance Standard Time' is not an IANA time zone name such as 'Europe/Paris', 'America/New_York' or 'UTC' (Windows names such as 'Romance Standard Time' are not accepted).

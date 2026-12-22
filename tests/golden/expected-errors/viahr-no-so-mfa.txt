@@ -1,1 +1,0 @@
-VeeamAdminIsMfaEnabled must be true for ApplianceType 'VIAHR' when VeeamSoIsEnabled is false (Veeam rule).

@@ -1,1 +1,0 @@
-VIASingleDisk=true is only supported for ApplianceType='VIA', 'VIAiscsi', or 'VIAHR'. Current ApplianceType is 'VSA'.
