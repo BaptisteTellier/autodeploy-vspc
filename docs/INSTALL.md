@@ -23,6 +23,10 @@ How to install the plugin **Autodeploy for VSPC** and check that it works.
 
 ## 2. Get the package
 
+With [Plugin Manager](https://github.com/VeeamHub/veeam-custom-plugins), skip this section: find **Autodeploy for VSPC** in its list and choose **Install**. It downloads the package and checks its checksum and its signature. Then go to [section 4](#4-check-the-installation).
+
+To install by hand:
+
 Download `Autodeploy.Vspc.SeedIso.<version>.nupkg` from the [latest release](https://github.com/BaptisteTellier/autodeploy-vspc/releases/latest). Compare its checksum with the one of the release:
 
 ```powershell

@@ -49,6 +49,17 @@ It brings [autodeploy](https://github.com/BaptisteTellier/autodeploy) and [autod
 
 ## Install
 
+### With Plugin Manager
+
+[Plugin Manager](https://github.com/VeeamHub/veeam-custom-plugins), by VeeamHub, installs and updates VSPC plugins from a catalog.
+
+1. Install Plugin Manager in VSPC: see its [user guide](https://github.com/VeeamHub/veeam-custom-plugins/blob/main/docs/USER_GUIDE.md).
+2. Open it, find **Autodeploy for VSPC** and choose **Install**.
+
+It announces new versions in the notification bell. The VSPC server needs outbound HTTPS access to GitHub.
+
+### By hand
+
 1. Download `Autodeploy.Vspc.SeedIso.<version>.nupkg` from the **[latest release](https://github.com/BaptisteTellier/autodeploy-vspc/releases/latest)**.
 2. In VSPC, open **Configuration → Catalog → Upload Custom Plugin** and choose the file.
 3. Follow the installation in the notification bell, then open **Autodeploy for VSPC** in the catalog.
@@ -282,7 +293,7 @@ Everything is in the plugin's data folder on the VSPC server, by default `%Progr
 | The certificates of the appliances are not checked, because they are self-signed. Appliance Management sends its API key over that connection, and adding a node to a deployed VSA sends the `veeamadmin` password. | Keep the management network between VSPC and the appliances trusted. |
 | During a deployment, the `veeamadmin` password is in clear text in the protected folder. | Change the password after the deployment if this matters to you. |
 | The plugin has a VSPC API key with the rights of the administrator who installs it. It is used only to reach backup servers through VSPC. | Install the plugin with a dedicated Portal Administrator account. |
-| The released package is signed with a self-signed certificate. VSPC accepts it, but no authority vouches for its owner. | Download it from this repository only, and [check the signature](docs/INSTALL.md#2-get-the-package). |
+| The released package is signed with a self-signed certificate. VSPC accepts it, but no authority vouches for its owner. | Install it with Plugin Manager or download it from this repository only, and [check the signature](docs/INSTALL.md#2-get-the-package). |
 
 ### Checks
 
